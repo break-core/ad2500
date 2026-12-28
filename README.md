@@ -10,6 +10,10 @@ The 68000 macro assembler, linker and librarian by 2500 A.D. Software, decompile
 
 They run without DOS or an emulator, take the same command lines and write the same files as the originals.
 
+## Download
+
+The [latest release](https://github.com/break-core/ad2500/releases/latest) has the three programs, one by one or together in a ZIP file. They run on 32-bit and 64-bit Windows and don't need to be installed. They are command line programs, so start them from a terminal.
+
 ## Build
 
 1. Install GCC for Windows, the 64-bit MinGW-w64 version, 12 or newer. The zip from [winlibs.com](https://winlibs.com) works. Either put its `bin` folder on the `PATH`, or unpack it here so that `mingw64\bin\gcc.exe` is next to `build.bat`.
