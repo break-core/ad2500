@@ -69,3 +69,35 @@ add_executable(linker
 )
 target_link_libraries(linker PRIVATE common)
 set_target_properties(linker PROPERTIES OUTPUT_NAME l68k)
+
+add_executable(assembler
+    port/m68k/addresses.c
+    port/m68k/conditionals.c
+    port/m68k/crossref.c
+    port/m68k/data.c
+    port/m68k/date.c
+    port/m68k/directives.c
+    port/m68k/errors.c
+    port/m68k/expression.c
+    port/m68k/floats.c
+    port/m68k/instructions.c
+    port/m68k/lines.c
+    port/m68k/listing.c
+    port/m68k/macros.c
+    port/m68k/main.c
+    port/m68k/number.c
+    port/m68k/object.c
+    port/m68k/options.c
+    port/m68k/passes.c
+    port/m68k/registers.c
+    port/m68k/relocations.c
+    port/m68k/sections.c
+    port/m68k/source.c
+    port/m68k/symbols.c
+    port/m68k/terminal.c
+    port/m68k/terms.c
+    port/m68k/text.c
+    port/m68k/values.c
+)
+target_link_libraries(assembler PRIVATE common)
+set_target_properties(assembler PROPERTIES OUTPUT_NAME m68k)

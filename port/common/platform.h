@@ -5,9 +5,16 @@
 #define PLATFORM_H
 
 #include <stdbool.h>
+#include <stdio.h>
 
 // Reads one key without waiting for Enter, -1 at the end of a file with keys
 int read_key(void);
+
+// Checks if the user pressed a key, never for a file or a pipe with keys
+bool has_key(void);
+
+// Returns NULL when there is none
+FILE *open_printer(void);
 
 // A screen of its own, so the user gets the old one back at the end
 // Does nothing when the output isn't a real screen

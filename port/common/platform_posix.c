@@ -5,6 +5,7 @@
 
 #include "platform.h"
 
+#include <poll.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,6 +15,19 @@
 static struct termios old_settings;
 static bool has_keys; // The keyboard sends us every key right away
 static bool has_screen;
+
+// The terminal only sends us a line at a time here, so it needs Enter after the key
+bool has_key(void)
+{
+    struct pollfd input = {.fd = STDIN_FILENO, .events = POLLIN};
+
+    return isatty(STDIN_FILENO) && poll(&input, 1, 0) == 1;
+}
+
+FILE *open_printer(void)
+{
+    return popen("lp", "w");
+}
 
 int read_key(void)
 {

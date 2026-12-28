@@ -14,6 +14,37 @@
 static HANDLE old_screen = INVALID_HANDLE_VALUE;
 static HANDLE screen = INVALID_HANDLE_VALUE;
 
+static bool is_key(const INPUT_RECORD *record)
+{
+    return record->EventType == KEY_EVENT && record->Event.KeyEvent.bKeyDown &&
+           record->Event.KeyEvent.uChar.AsciiChar != 0;
+}
+
+bool has_key(void)
+{
+    HANDLE input = GetStdHandle(STD_INPUT_HANDLE);
+    INPUT_RECORD record;
+    DWORD mode;
+    DWORD count = 0;
+
+    if (!GetConsoleMode(input, &mode)) {
+        return false;
+    }
+    // Mouse moves and such are in here too
+    while (PeekConsoleInputA(input, &record, 1, &count) && count != 0) {
+        if (is_key(&record)) {
+            return true;
+        }
+        ReadConsoleInputA(input, &record, 1, &count);
+    }
+    return false;
+}
+
+FILE *open_printer(void)
+{
+    return fopen("PRN", "wb");
+}
+
 int read_key(void)
 {
     HANDLE input = GetStdHandle(STD_INPUT_HANDLE);
@@ -29,9 +60,8 @@ int read_key(void)
 
     INPUT_RECORD record;
     while (ReadConsoleInputA(input, &record, 1, &count) && count != 0) {
-        char c = record.Event.KeyEvent.uChar.AsciiChar;
-        if (record.EventType == KEY_EVENT && record.Event.KeyEvent.bKeyDown && c != 0) {
-            return (unsigned char)c;
+        if (is_key(&record)) {
+            return (unsigned char)record.Event.KeyEvent.uChar.AsciiChar;
         }
     }
     return -1;
