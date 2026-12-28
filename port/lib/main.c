@@ -10,6 +10,22 @@ struct library library;
 bool quitting;
 char today[9];
 
+// Adds an extension to a file name that has none
+// It only knows / as a folder, so ..\name counts as a name with an extension
+void add_extension(char *path, const char *extension)
+{
+    int end = (int)strlen(path);
+    int i = end;
+
+    while (path[i] != '.' && path[i] != '/' && i != 0) {
+        i--;
+    }
+    if (path[i] != '.') {
+        path[end] = '.';
+        strcpy(path + end + 1, extension);
+    }
+}
+
 // Shows a number from 0 to 99 as two digits
 static void put_digits(char *text, int number)
 {

@@ -1,9 +1,7 @@
 // files.c
-// Reads numbers and handles file names
+// Reads numbers from files
 
-#include "librarian.h"
-
-#include <string.h>
+#include "files.h"
 
 bool file_exists(const char *path)
 {
@@ -40,20 +38,4 @@ bool read_word(FILE *file, int16_t *value)
 int32_t get_long(const uint8_t *data)
 {
     return (int32_t)(data[0] | data[1] << 8 | data[2] << 16 | (uint32_t)data[3] << 24);
-}
-
-// Adds an extension to a file name that has none
-// It only knows / as a folder, so ..\name counts as a name with an extension
-void add_extension(char *path, const char *extension)
-{
-    int end = (int)strlen(path);
-    int i = end;
-
-    while (path[i] != '.' && path[i] != '/' && i != 0) {
-        i--;
-    }
-    if (path[i] != '.') {
-        path[end] = '.';
-        strcpy(path + end + 1, extension);
-    }
 }

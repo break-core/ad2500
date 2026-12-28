@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include "files.h"
+
 // First byte of each kind of file
 #define OBJECT_FILE 0x5A
 #define LIBRARY_FILE 0x5B
@@ -76,6 +78,7 @@ extern struct library library;
 extern bool quitting;
 extern char today[9]; // MMDDYYYY
 void set_library_path(const char *path);
+void add_extension(char *path, const char *extension);
 
 // commands.c
 extern bool in_command;
@@ -129,14 +132,6 @@ struct symbol *find_symbol(const char *record);
 void add_symbol(const char *record, int module);
 void remove_symbol(const char *record);
 void free_symbols(void);
-
-// files.c
-bool file_exists(const char *path);
-bool read_all(FILE *file, void *data, int size);
-bool read_word(FILE *file, int16_t *value);
-void go_to(FILE *file, int32_t at);
-int32_t get_long(const uint8_t *data);
-void add_extension(char *path, const char *extension);
 
 // load.c
 void load_library(void);

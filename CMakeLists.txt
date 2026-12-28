@@ -22,7 +22,11 @@ if(MINGW)
     add_link_options(-static)
 endif()
 
-add_library(common STATIC port/common/curses.c)
+add_library(common STATIC
+    port/common/buffer.c
+    port/common/curses.c
+    port/common/files.c
+)
 if(WIN32)
     target_sources(common PRIVATE port/common/platform_windows.c)
 else()
@@ -34,7 +38,6 @@ add_executable(librarian
     port/lib/commands.c
     port/lib/display.c
     port/lib/errors.c
-    port/lib/files.c
     port/lib/help.c
     port/lib/load.c
     port/lib/main.c
@@ -45,3 +48,24 @@ add_executable(librarian
 )
 target_link_libraries(librarian PRIVATE common)
 set_target_properties(librarian PROPERTIES OUTPUT_NAME lib)
+
+add_executable(linker
+    port/l68k/answers.c
+    port/l68k/code.c
+    port/l68k/external.c
+    port/l68k/hexfile.c
+    port/l68k/layout.c
+    port/l68k/libraries.c
+    port/l68k/listing.c
+    port/l68k/main.c
+    port/l68k/map.c
+    port/l68k/objects.c
+    port/l68k/options.c
+    port/l68k/output.c
+    port/l68k/relocate.c
+    port/l68k/report.c
+    port/l68k/symbolfile.c
+    port/l68k/symbols.c
+)
+target_link_libraries(linker PRIVATE common)
+set_target_properties(linker PROPERTIES OUTPUT_NAME l68k)
