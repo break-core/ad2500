@@ -1,5 +1,2 @@
 build.bat text eol=crlf
 examples/*.asm text eol=crlf
-
-# Made by port/translate.py
-port/code/** linguist-generated=true

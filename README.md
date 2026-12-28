@@ -1,6 +1,6 @@
-# 2500 A.D. 68000 toolset for Windows
+# 2500 A.D. 68000 toolset
 
-The 68000 macro assembler, linker and librarian by 2500 A.D. Software, decompiled from the DOS programs and ported to Windows. The assembler is best known for assembling Sonic the Hedgehog (1991).
+The 68000 macro assembler, linker and librarian by 2500 A.D. Software, decompiled from the DOS programs and ported to modern systems. The assembler is best known for assembling Sonic the Hedgehog (1991).
 
 | Program | Original | Version |
 |---|---|---|
@@ -8,7 +8,7 @@ The 68000 macro assembler, linker and librarian by 2500 A.D. Software, decompile
 | `l68k` | `L68K.EXE`, the linker | 4.05a |
 | `lib` | `LIB.EXE`, the librarian | 4.01d |
 
-They run without DOS or an emulator, take the same command lines and write the same files as the originals.
+They run without DOS or an emulator, take the same command lines and write the same files as the originals. The port is written by hand in plain C11, so you can read it and change it.
 
 ## Download
 
@@ -16,21 +16,27 @@ The [latest release](https://github.com/break-core/ad2500/releases/latest) has t
 
 ## Build
 
-1. Install GCC for Windows, the 64-bit MinGW-w64 version, 12 or newer. The zip from [winlibs.com](https://winlibs.com) works. Either put its `bin` folder on the `PATH`, or unpack it here so that `mingw64\bin\gcc.exe` is next to `build.bat`.
+### Windows
+
+1. Install GCC for Windows. The zip from [winlibs.com](https://winlibs.com) works. Either put its `bin` folder on the `PATH`, or unpack it here so that `mingw64\bin\gcc.exe` is next to `build.bat`.
 2. Double-click `build.bat`, or run it from a terminal:
 
 ```powershell
 .\build.bat
 ```
 
-It takes a minute or two, and the programs end up in `bin`:
+The programs end up in `bin`. Each one is a single file you can copy anywhere. A 64-bit GCC makes 64-bit programs, for 32-bit ones you need a 32-bit GCC.
 
-| Folder | Runs on |
-|---|---|
-| `bin\x86` | 32-bit and 64-bit Windows |
-| `bin\x64` | 64-bit Windows |
+### With CMake
 
-`.\build.bat x86` or `.\build.bat x64` builds only one of them. Nothing else is needed, and each program is a single file you can copy anywhere.
+This also works in an IDE that opens CMake projects. The programs end up in `build`:
+
+```sh
+cmake -S . -B build
+cmake --build build
+```
+
+There is code for Linux and macOS too, but nobody has tried it there yet. Only GCC on Windows is tested.
 
 ## Try it
 
@@ -38,8 +44,8 @@ Assemble and link the example. This writes `hello.obj`, the listing `hello.lst` 
 
 ```powershell
 cd examples
-..\bin\x86\m68k.exe -q hello -d
-..\bin\x86\l68k.exe -q -c hello -l1000 -ohello -x
+..\bin\m68k.exe -q hello -d
+..\bin\l68k.exe -q -c hello -l1000 -ohello -x
 ```
 
 Without arguments the programs ask for everything, just like on DOS.
@@ -48,18 +54,18 @@ Without arguments the programs ask for everything, just like on DOS.
 
 - [docs/SYNTAX.md](docs/SYNTAX.md) describes the assembly language, with every directive, the error messages and the command lines of all three programs. Its examples are output of the original assembler.
 - [docs/FORMATS.md](docs/FORMATS.md) describes the object files, the libraries and what the linker writes.
-- [port/README.md](port/README.md) explains how the port works and how it differs from DOS.
+- [port/README.md](port/README.md) explains how the port is organized and how it differs from DOS.
 
 ## Source code
 
 | Folder | Contents |
 |---|---|
-| `src/m68k`, `src/l68k`, `src/lib` | The decompiled C source of each program |
-| `src/common` | What the assembler and the linker share |
-| `port/code` | The same source, translated for modern compilers. `build.bat` compiles this |
-| `port/runtime` | What replaces DOS and the libraries of the old compiler |
+| `port/m68k`, `port/l68k`, `port/lib` | The port of each program, in portable C. This is what you build |
+| `port/common` | What the programs of the port share, and the code for each system |
+| `src/m68k`, `src/l68k`, `src/lib` | The decompiled C source of the DOS programs |
+| `src/common` | What the DOS assembler and linker share |
 
-Read `src/`, not `port/code`. It is the readable version with names and comments. All of it was worked out from the programs alone, so the names of functions and variables are not the original ones.
+Start with `port/` to change something or to see how the programs work, and with `src/` to see what the original code looked like. All of it was worked out from the programs alone, so the names of functions and variables are not the original ones.
 
 `src/` is a matching decompilation. Compiled with Lattice C 3.10 for DOS it gives the code of the original programs byte for byte. The assembler and the linker use the options `LC1 -ml -s -w -cs` and `LC2 -v`, the librarian `LC1 -ml -cu` and `LC2`.
 

@@ -1,26 +1,40 @@
-# How the port works
+# The port
 
-The programs were written for a compiler with a 16-bit `int` and 4-byte pointers, and they depend on both. A modern compiler would accept most of the code and get different answers. So the port doesn't compile `src/` directly.
+The three programs, written again by hand in portable C11. They follow the decompiled code in `src/`, but they don't need its 16-bit numbers, far pointers and global variables.
 
-- `translate.py` reads `src/` and writes `code/`. An `int` is still 16 bits there, shifts and constants follow the rules of Lattice C, and pointers are 32 bits wide in both builds.
-- `layout/` lists where every variable of the originals lies. The port puts them at the same distances, because some of the code writes past the end of an array. That way it hits the same variables.
-- `runtime/` replaces DOS and the Lattice library. `console.c` replaces the Lattice Curses library that the librarian draws with. It only uses `kernel32.dll`.
+| Folder | Contents |
+|---|---|
+| `m68k` | The assembler. `lines.c` takes a line apart, and `passes.c` runs both passes |
+| `l68k` | The linker. `main.c` shows the order of its steps |
+| `lib` | The librarian. `commands.c` has what the user can type |
+| `common` | Buffers, files, the screen of the librarian, and one `platform_*.c` for each kind of system |
 
-## Changing something
+Each program has one header that says what its files share. Comments that start with `BUG:` mark mistakes of the originals that the port keeps, because sources may depend on them.
 
-A change in `runtime/` only needs `build.bat` again. After a change in `src/`, run the translator first. It needs Python and `pip install pycparser`.
-
-```powershell
-python port/translate.py
-```
-
-A new global variable also needs a line in `layout/`, with a free address.
+A new `.c` file also needs a line in `CMakeLists.txt`. `build.bat` finds it by itself.
 
 ## Differences from DOS
 
-- Long file names and paths work wherever the program has room for them.
+A source without errors gives the same object file and the same listing as on DOS.
+
+### All programs
+
+- Long file names and paths work.
+- Most limits of the originals are gone, such as the size of the symbol table.
 - The originals look at the keyboard while they work, and that eats typed input that comes from a file. The port only does this on a real console, so input from a file or a pipe works.
 - When such input ends too early, the port stops with exit code 1. The originals wait forever.
-- Memory the originals never cleared holds zeros here. It shows in the object file behind the names of the four standard sections.
-- Very large sources that ran out of memory on DOS can work here. When the port reaches the limit of the originals' own tables, it stops with the same "Not Enough Memory".
-- Two mistakes in a source make the originals use memory they never filled, so the results differ. One is `FLOAT` with something that isn't a number. The other is a string without its closing quote before any other string. The assembler reports an error for the second one.
+
+### Assembler
+
+- A fatal error is shown once and doesn't leave half an object file behind.
+- When a line has an error, its code in the listing can be different. The originals use leftovers of other lines there.
+- When `LLCHAR` changes in the middle of a source, some labels get another error message.
+- An illegal label in front of `SET` or `SECTION` is an error in both passes. The original only sees it in pass 1.
+- A line can't have more than 255 bytes of code. The original doesn't check this.
+- Names with 32 letters are written correctly to the symbol records. The original adds a byte of the symbol's value to them.
+
+### Linker
+
+- It doesn't write temporary files.
+- A damaged library is reported once. The original repeats it for every step of its search.
+- An executable can go back to a section that had no code the first time. The original stops there.
