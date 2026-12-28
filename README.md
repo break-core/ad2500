@@ -12,7 +12,9 @@ They run without DOS or an emulator, take the same command lines and write the s
 
 ## Download
 
-The [latest release](https://github.com/break-core/ad2500/releases/latest) has the three programs, one by one or together in a ZIP file. They run on 32-bit and 64-bit Windows and don't need to be installed. They are command line programs, so start them from a terminal.
+The [latest release](https://github.com/break-core/ad2500/releases/latest) has the three programs, one by one or together in a ZIP file. They run on 64-bit Windows 10 and 11 and don't need to be installed. They are command line programs, so start them from a terminal.
+
+For 32-bit or older Windows there is [v1.0](https://github.com/break-core/ad2500/releases/tag/v1.0). It does the same, but it was built from generated code that is no longer in this repository.
 
 ## Build
 
