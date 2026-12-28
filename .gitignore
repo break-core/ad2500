@@ -1,0 +1,25 @@
+# Built programs and what is made on the way
+bin/
+build/
+
+# A compiler unpacked next to build.bat
+mingw64/
+
+# What the programs write
+*.exe
+*.EXE
+*.o
+*.obj
+*.lst
+*.tsk
+
+# Python
+__pycache__/
+
+# Original programs and old compilers
+sample/
+tools/bin/
+
+# Working notes
+CLAUDE.md
+PROGRESS.md
